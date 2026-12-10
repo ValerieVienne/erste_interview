@@ -1,0 +1,6 @@
+invoice_number,date,supplier,total_amount,currency
+INV-1001,2026-05-03,Example Supplies,1250.00,EUR
+INV-1002,2026-05-10,Sample Office,320.50,EUR
+INV-1003,2026-06-01,Demo Services,0,EUR
+INV-1004,2026-06-15,Test Logistics,150.00,
+INV-1005,2026-07-02,Example Supplies,480.00,EUR
