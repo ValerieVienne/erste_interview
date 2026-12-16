@@ -18,3 +18,13 @@ Run: python -m pytest -q. Counts and sums are exact; money tolerance 0.01.
 | 4 | normal | Answer "total is 2200.50" for sample CSV, sum computed in code | Passes |
 | 4 | edge | Answer contains 0 | Found in source |
 | 4 | failure | Answer contains 9999 | Flagged |
+
+## Task 1 (tests/test_deck.py)
+
+| feature | case | check | expected |
+|---------|------|-------|----------|
+| 5 | normal | Joined rows, total credits | 52,070; 2,739,724.96 (+-0.01) |
+| 5 | failure | Event without a team | None |
+| 6 | normal | Week of 14 Sept; WF-027 runs | 347k; 672, then 5 |
+| 6 | normal | WF-118 after / before model change | 3.0x |
+| 7 | manual | 7 slides, nothing cut off, no user IDs | Pass |

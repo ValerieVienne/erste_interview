@@ -2,14 +2,14 @@
 
 Purpose: starter for a hands-on interview round. A small AI app that takes a file
 (CSV or PDF), asks Claude about it and shows a result the user can check.
-The exact task is not known yet; update this section when it is.
+Current task 1: a 7-slide usage review for management, built from the task CSVs (D7).
 
 Stack: Python 3.12, Streamlit, Anthropic API, pandas, pypdf, pytest.
 
 ## Commands (PowerShell)
 - Activate: .venv\Scripts\Activate.ps1
 - Install: pip install -r requirements.txt
-- Run: streamlit run app.py   (app.py does not exist yet)
+- Run: python build_deck.py   (writes output/ai_usage_review.pptx)
 - Test: python -m pytest -q
 
 ## Working rules
@@ -21,7 +21,7 @@ Stack: Python 3.12, Streamlit, Anthropic API, pandas, pypdf, pytest.
 - Ask before adding a new dependency.
 
 ## Code and data rules
-- Read the API key from the environment variable ANTHROPIC_API_KEY. Never print it or write it to a file.
+- Read the API key from the environment variable ANTHROPIC_API_KEY (load .env with python-dotenv: load_dotenv()). Never print it or write it into code or tracked files.
 - Model name lives in one constant (MODEL). Check the current Anthropic docs before setting it.
 - Do not set sampling options such as temperature unless needed.
 - Use only the data in the input. If something is missing, say "not in data". Never invent figures.
