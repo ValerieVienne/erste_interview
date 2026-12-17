@@ -8,3 +8,7 @@ __pycache__/
 # private or large data (only made-up files in samples/ are committed)
 data/
 private/
+pre_session-raw.txt
+session-raw.txt
+Candidate task 1 - Data to report/
+.vscode/

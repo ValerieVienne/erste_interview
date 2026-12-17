@@ -1,0 +1,311 @@
+> I attached the first task the instructions are in the Candidate task 1 - Data
+  to report folder , in the html files the clear expected work and attached
+  files listed in the subfolder
+
+  Read 2 files, ran 2 shell commands (ctrl+o to expand)
+
+● Next I'll check what's driving the spike in the week of 14 September before I
+  plan the 35-minute interactive report for leads. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● I've found the story in the data. The spike isn't a general rise in usage, and
+  there's a second increase that the weekly chart mostly hides.
+
+  Finding: One-off spike, week of 14 Sept: workflow WF-027 used 103,754
+    credits, against about 770 in a normal week
+  Evidence: It ran 672 times, every 15 minutes around the clock, instead of 5
+    weekday runs at 09:00. Cost per run was normal, and it went back to 5 runs
+    the next week.
+  Follow up with: Service Operations (one account runs it)
+  ────────────────────────────────────────
+  Finding: Lasting increase since 7 Sept: WF-118 went from 13,052 to 39,157
+    credits a week
+  Evidence: Same runs, users and tokens, but the model changed from 6 Terra to
+    6 Astra, so each run costs 3 times as much
+  Follow up with: Knowledge Enablement (12 users)
+
+  The data shows what changed, not why or whether it was intended. All events
+  match a licensed user's team.
+
+  Plan: a one-page Streamlit app, about 20 minutes
+  1. Data and tests (5 min): load and join the CSVs, then test the row count
+     (52,070), the total (2,739,725 credits) and both findings.
+  2. Overview (5 min): weekly credits by team, with filters for week, team,
+     product, execution mode and workflow.
+  3. "Worth a closer look" (5 min): the two findings, each with its evidence,
+     who to ask and the question to ask them.
+  4. Drill-down (5 min): from team to workflow to run to the individual events,
+     with a CSV download.
+
+  The numbers are calculated in code, so the report makes no AI calls. In the
+  interview you can say that this keeps figures reproducible. The task files
+  will stay out of git.
+
+  A question you could ask the stakeholder: "Should leads see individual user
+  IDs, or only teams and workflows?" Unless they say otherwise, I'll show IDs
+  only in the drill-down.
+
+  Should I build this plan now?
+
+> we will go to data interpretation after: we need to build this ask me
+  questions about anything unclear or not defined and use the framework defined
+  in the claude.md file to document decisions, features etc. This is the
+  instruction of the assignment:
+  I share the weekly ChatGPT and Codex credits chart with our workspace leads.
+  We need to decide what deserves a closer look and who should follow up.
+
+  I’ve attached our current chart, the request events for the 12 complete weeks
+  from 6 July to 27 September 2026, and the license assignments for that
+  period.
+
+  Sketch an interactive usage report that helps a workspace lead filter the
+  figures and drill into the evidence behind a finding.
+
+● Before I write anything, I need your decisions on four points the assignment
+  leaves open. I'll then record them in DECISIONS.md, FEATURES.md and TESTS.md
+  and show you that plan before building.
+
+● Answered Claude's questions:
+  ⎿  · The brief doesn't define what 'deserves a closer look'. How should the
+     report decide what to flag? → I asked the stakeholder(the interviewer as I
+     should) we want to have 5 to 6 slides with more info as what is inside the
+     png because it doesnt show much for a upper management meeting, we need
+     more findings . So it dont need to be an interactive report but a pdf or
+     ppt is fine. I need a first prototype in less than 5 min. You can dive deep
+     into data files we have to explore what kind of findings / views we can
+     present
+     · The data names no workflow owners, only each user's licensed team. Who
+     should the report name for follow-up? → we use the data we have only don't
+     invent anything
+     · Should workspace leads see individual user IDs in the report? →
+     Drill-down only (Recommended)
+     · The task allows 35 minutes. How much time do you have left to build? → 5
+     min
+
+● Understood: a 5–6 slide deck for upper management in under 5 minutes, using
+  only what's in the data. First, a quick scan for more findings.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Write(build_deck.py)
+  ⎿  Wrote 198 lines to build_deck.py
+      1 """Build the management deck from the task's CSV files. All figur
+        es are computed here."""
+      2 from pathlib import Path
+      3
+      4 import pandas as pd
+      5 from pptx import Presentation
+      6 from pptx.chart.data import CategoryChartData
+      7 from pptx.dml.color import RGBColor
+      8 from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION
+      9 from pptx.util import Inches, Pt
+     … +189 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Built, with a PDF export. Checking the slides for layout problems.
+
+  Read 6 files (ctrl+o to expand)
+
+● Slides look clean. Now recording it in the tracking files and adding a test
+  for the figures.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Your first prototype is ready: ai_usage_review.pptx
+  (output/ai_usage_review.pptx) (editable) and ai_usage_review.pdf
+  (output/ai_usage_review.pdf), 6 slides. Written for: upper management.
+
+  1. Summary: the headline and three findings
+  2. Weekly usage: split into the two workflows and everything else
+  3. September peak: WF-027 ran 672 times instead of 5
+  4. Lasting increase: WF-118 costs 3 times as much since changing model
+  5. Teams: usage, change and unused licences
+  6. Follow-up: who to ask, what to ask and what to check
+
+  Your strongest line: weekly usage rose by 43,601 credits from the first to the
+  last week, and 90% of that is WF-118. The big spike is gone; this smaller
+  step is the one that stays.
+
+  Check before presenting
+  - "1.36M a year" on slide 4 is my projection of the current weekly increase
+    over 52 weeks, not a measured figure. Remove it if you want data only.
+  - The team leads under "Who", the follow-up questions and the monitoring alert
+    are my suggestions.
+  - Slide 5's "+124%" for Service Operations comes from the one-off peak, as the
+    footnote says.
+
+  Tests pass, and DECISIONS.md, FEATURES.md and TESTS.md are updated. Nothing is
+  committed yet.
+
+  Ready for the interpretation when you are.
+
+> <ide_opened_file>The user opened the file c:\Users\vienn\OneDrive\Documents\I
+  nfo_2024\erste_interview\output\ai_usage_review.pdf in the IDE. This may or
+  may not be related to the current task.</ide_opened_file>
+
+> can you proof check the all figures mentionned in the slides?
+
+● I'll recompute everything from the raw CSVs with separate code that doesn't
+  reuse the deck script, then compare it with the text in the PDF.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● I checked the figures on all 6 slides against the raw CSVs, and they are all
+  correct. The weekly totals also match the original PNG chart you were given.
+
+  ┌───────┬─────────────────────────────────────┬───────────────────────────┐
+  │ Slide │               Checked               │          Result           │
+  ├───────┼─────────────────────────────────────┼───────────────────────────┤
+  │       │ 2.74M total, 347k peak, 1,000 of    │ Correct (the share is     │
+  │ 1     │ 1,072 active, WF figures, 43,601    │ 89.8%)                    │
+  │       │ rise, 90% share                     │                           │
+  ├───────┼─────────────────────────────────────┼───────────────────────────┤
+  │ 2     │ Weekly bars; other usage 195,291 →  │ Correct; it stays between │
+  │       │ 199,706 (+2%)                       │  195k and 213k            │
+  ├───────┼─────────────────────────────────────┼───────────────────────────┤
+  │       │ 672 against 5 runs, 09:00 weekdays, │ Correct; the 09:00        │
+  │ 3     │  every 15 minutes, 154 per run      │ pattern holds in all 11   │
+  │       │                                     │ other weeks               │
+  ├───────┼─────────────────────────────────────┼───────────────────────────┤
+  │ 4     │ 6 Terra → 6 Astra, 60 runs, 12      │ Correct; token volume is  │
+  │       │ accounts, 3.0x, +26,105, 1.36M      │ identical every week      │
+  ├───────┼─────────────────────────────────────┼───────────────────────────┤
+  │ 5     │ All 10 team rows                    │ Correct                   │
+  ├───────┼─────────────────────────────────────┼───────────────────────────┤
+  │ 6     │ 72 unused licences                  │ Correct                   │
+  └───────┴─────────────────────────────────────┴───────────────────────────┘
+
+  Points someone could question, although the numbers are right
+  - Knowledge Enablement, +131% (slide 5): the first 4 weeks contain only one
+    week of WF-118, so this mixes the new workflow with the model change.
+  - Service Operations, +124% (slide 5): without WF-027 the team is at -2%. That
+    is stronger than the current footnote.
+  - "Unused licences": this means no recorded request in these 12 weeks.
+  - 1.36M a year (slide 4): the arithmetic is right, but it's a projection.
+  - Number format: the charts show 13 052 while the text shows 13,052, probably
+    because of your computer's regional settings.
+
+  Should I update the slide 5 footnote to explain both percentages and make the
+  number format consistent?
+
+> ok help me appropriate the results by answering my questions: how many
+  different workflows are there? why only 2 shown on the graph?
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● There are 10 workflows, and they account for only 12% of credits. The other
+  88% are requests with no workflow attached, which the data dictionary says is
+  valid.
+
+  ┌──────────────────────┬───────────────┬──────────────────────────────────┐
+  │                      │   Share of    │                                  │
+  │        Group         │   12-week     │             Pattern              │
+  │                      │    credits    │                                  │
+  ├──────────────────────┼───────────────┼──────────────────────────────────┤
+  │ No workflow          │               │ 1,000 accounts across all 10     │
+  │ (everyday            │ 88%           │ teams                            │
+  │ interactive use)     │               │                                  │
+  ├──────────────────────┼───────────────┼──────────────────────────────────┤
+  │ WF-118               │ 7%            │ 12 accounts, tripled in          │
+  │                      │               │ September                        │
+  ├──────────────────────┼───────────────┼──────────────────────────────────┤
+  │ WF-027               │ 4%            │ 1 account, spiked for one week   │
+  ├──────────────────────┼───────────────┼──────────────────────────────────┤
+  │ 8 other workflows    │ about 1%      │ Small scheduled runs, each by 1  │
+  │ (WF-013 to WF-020)   │ together      │ account, steady at about 200–400 │
+  │                      │               │  credits a week                  │
+  └──────────────────────┴───────────────┴──────────────────────────────────┘
+
+  Why the chart shows only two: they're the only workflows that changed
+  noticeably. The other 8 are inside the grey "All other usage" bar, together
+  with the requests that have no workflow. Shown separately, they'd be too thin
+  to see.
+
+  What you could say
+
+  ▎ "There are ten workflows. I highlighted the two that changed. The other
+  ▎ eight are small and steady, so I grouped them with everyday usage."
+
+  A manager might think "All other usage" means no other workflows exist. I can
+  relabel it "Everyday use and 8 stable workflows" and add one line under the
+  chart. Should I make that change?
+
+> are there other model changes that lead to credit increase?
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● No. WF-118 is the only model change I found that raised credits.
+
+  - Workflows: the other nine each used one model for the whole period. WF-013
+    to WF-020 stayed on 5 Terra, and WF-027 on 6 Luna.
+  - Everything else: I compared the first 4 weeks with the last 4, leaving out
+    WF-118 and WF-027. The model mix barely moved: no model's share of credits
+    changed by more than about 1 point.
+  - Speed and thinking effort: also stable, with Fast at about 21–22% of credits
+    and High effort at about 21–22%.
+  - By team: average credits per request, again without those two workflows,
+    changed between -5% and +4%.
+
+  What you could say
+
+  ▎ "I checked whether others moved to costlier models. Only WF-118 did;
+  ▎ elsewhere the model mix stayed the same."
+
+  If someone asks whether 6 Astra is a problem in general: it isn't new, as
+  others were already using it, and their share didn't rise. The issue is that
+  WF-118 switched to it with the same workload.
+
+  This compares group totals, so a few individual users switching in opposite
+  directions could cancel out and not show.
+
+> when did this happen? 2. A lasting increase: WF-118 (Knowledge Enablement)
+  went from 13,052 to 39,157 credits a week after a model
+  change.
+● It happened in the week of Monday 7 September 2026. WF-118's first run that
+  week, on 7 September at 10:23 UTC, already used 6 Astra instead of 6 Terra.
+
+  ┌───────────────────────────────────────┬─────────┬──────────────────┐
+  │                Period                 │  Model  │ Credits per week │
+  ├───────────────────────────────────────┼─────────┼──────────────────┤
+  │ 27 July to 6 September (6 weeks)      │ 6 Terra │ 13,052           │
+  ├───────────────────────────────────────┼─────────┼──────────────────┤
+  │ 7 September to 27 September (3 weeks) │ 6 Astra │ 39,157           │
+  └───────────────────────────────────────┴─────────┴──────────────────┘
+
+  It has stayed at that level through the end of the data. The data doesn't show
+  who made the change or why.
+
+  Slide 1 doesn't give the date, so it could read: "…went from 13,052 to 39,157
+  credits a week from 7 September, after a model change." Should I add it?
+
+> can we also have the number of user id and or licence per team in the slide
+  per team
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+● Slide 5 now shows licences, active user IDs and licences without use for each
+  team, plus an "All teams" row: 1,072 licences, 1,000 active and 72 without
+  use. Both the PPTX and PDF are updated.
+
+  - Active user IDs: accounts with at least one request in the 12 weeks, whether
+    or not they used a workflow.
+  - All teams, +29%: this includes the one-off WF-027 week, so don't quote it as
+    ongoing growth. Without WF-027 it would be much lower, and the footnote
+    only mentions Service Operations. For a trend, use slide 2.
+
+> it's good we focused on the slides on the workflows that were bringing
+  changes, but can you add one last slide about the existing usage as last
+  slide. generate in 1 min
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+● I added slide 7, "Existing usage: mostly everyday work, and steady", as the
+  last slide, and updated both the PPTX and PDF.
+
+  It covers all usage except WF-027 and WF-118: 89% of credits, broken down by
+  product (ChatGPT 61%, Codex 39%), model and where it's used.
+
+  One line to say: "The rest, 89% of credits, is steady everyday use, so we
+  focused on the two workflows that changed."
