@@ -9,8 +9,6 @@ The assignment: from a weekly credits chart, 52,070 request events (6 July to 27
 | --- | --- | --- |
 | `HOW_I_WORKED.md` | My notes on how I worked and the limits I know about | Interview task |
 | `interview_session-raw.txt` | Session export, interview task only (310 lines) | Interview task |
-| `pre_session-raw.txt` | Export of the whole session (608 lines): setup is lines 1-260, interview task 261-571, commit and push 573-608 | Setup and interview task |
-| `session-raw.txt` | Identical copy of `pre_session-raw.txt` | Setup and interview task |
 | `output/` | The deliverable: `ai_usage_review.pptx` and `.pdf` | Interview task |
 | `build_deck.py` | Computes all figures from the CSV files, builds the deck | Interview task |
 | `tests/` | `test_deck.py` (key figures) and `test_setup.py` (trivial) | Interview task; setup |
